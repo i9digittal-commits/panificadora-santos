@@ -1,0 +1,1426 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Panificadora e Confeitaria Santos — desde 1996 no Bairro Alto, Curitiba. Pães, bolos, doces, sobremesas e o torresmo de quarta. Nota 4,5 no Google (929 avaliações), aberta todos os dias a partir das 7h. WhatsApp (41) 99853-1272.">
+<link rel="icon" type="image/png" href="assets/logo-destaque.png">
+<title>Panificadora Santos — Bairro Alto, Curitiba · Desde 1996</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fdf3dd; --paper2:#fbeed2; --card:#fffaf0;
+  --ink:#4a2408; --ink2:#6d4a2c; --line:#e8d5ae;
+  --orange:#ef6c00; --orange-d:#d95d00; --gold:#c98a1b; --brown:#3d1c04; --brown2:#2e1402;
+  --wa:#1faa55; --wa-d:#128c43;
+  --shadow:0 18px 40px rgba(74,36,8,.16);
+  --radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1220px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-weight:900;line-height:1.08;margin:0;text-transform:uppercase;letter-spacing:-.01em}
+h2{font-size:clamp(1.9rem,4.4vw,3.2rem)}
+.script{font-family:"Yellowtail",cursive;font-weight:400;text-transform:none;letter-spacing:0}
+.lead{color:var(--ink2);font-size:1.05rem;max-width:72ch}
+section{padding:78px 0}
+.eyebrow{display:inline-block;font-weight:800;letter-spacing:.34em;text-transform:uppercase;font-size:.78rem;color:var(--ink)}
+/* header — modelo: links à esquerda, logo+script no centro, pedir à direita */
+header{position:sticky;top:0;z-index:50;background:rgba(253,243,221,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:10px 0}
+nav{display:flex;gap:6px;align-items:center}
+nav a{text-decoration:none;font-weight:800;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--orange-d);padding:10px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+nav a:hover{background:var(--paper2)}
+.nav-right{justify-content:flex-end}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px;justify-self:center}
+.brand img{width:56px;height:56px;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(74,36,8,.25))}
+.brand .script{font-size:2.1rem;color:var(--orange);line-height:1;padding-right:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:800;border-radius:999px;padding:14px 26px;min-height:50px;border:2px solid transparent;cursor:pointer;font-size:1rem;font-family:inherit;transition:background .15s ease,transform .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-wa,.btn-red{background:var(--orange);color:#fff}
+.btn-wa:hover,.btn-red:hover{background:var(--orange-d)}
+.btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--paper2)}
+.btn svg{width:20px;height:20px;flex:none}
+.bar .btn{padding:11px 20px;min-height:44px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+/* hero — modelo: texto à esquerda, foto grande à direita */
+.hero{display:grid;grid-template-columns:1.04fr .96fr;background:var(--paper);overflow:hidden}
+.hero-copy{padding:64px 52px 56px max(24px,calc((100vw - 1220px)/2 + 24px));display:flex;flex-direction:column;justify-content:center}
+.hero-script{font-size:clamp(5.2rem,9vw,8.6rem);color:var(--orange);line-height:1.02;margin:6px 0 26px;text-shadow:3px 3px 0 rgba(201,138,27,.25)}
+.hero-row{display:grid;grid-template-columns:215px 1fr;gap:30px;align-items:center}
+.hero-logo{margin:0}
+.hero-logo img{width:215px;height:215px;object-fit:contain;filter:drop-shadow(0 16px 26px rgba(74,36,8,.3))}
+.hero h1{font-size:clamp(1.55rem,2.5vw,2.15rem);line-height:1.18;margin-bottom:14px}
+.hero h1 em{color:var(--orange);font-style:normal}
+.hero-row p{margin:0;color:var(--ink2);font-size:1.02rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero-meta{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 30px;font-weight:700;font-size:.94rem}
+.hero-meta span{display:inline-flex;gap:8px;align-items:center}
+.hero-meta i{font-style:normal;color:var(--orange)}
+.hero-photo{min-height:100%}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+/* títulos de seção do modelo: laranja, caixa alta, linhas dos lados */
+.sec-head{text-align:center;margin-bottom:40px}
+.sec-head h2{color:var(--orange);display:flex;align-items:center;gap:28px;justify-content:center}
+.sec-head h2::before,.sec-head h2::after{content:"";height:2px;background:var(--gold);flex:1;min-width:24px}
+.sec-head .lead{margin:14px auto 0}
+.sec-head .eyebrow{color:var(--orange-d);margin-bottom:10px}
+/* produtos / destaques */
+.products{background:var(--paper)}
+.grid-products{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.pcard img{width:100%;aspect-ratio:4/2.95;object-fit:cover}
+.pcard .body{padding:24px;display:flex;flex-direction:column;gap:9px;flex:1}
+.pcard h3{font-size:1.22rem}
+.pcard p{margin:0;color:var(--ink2);flex:1}
+.pcard a.order{font-weight:800;color:var(--orange-d);text-decoration:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:6px 0}
+.pcard a.order:hover{text-decoration:underline}
+/* torresmo — faixa marrom do modelo */
+.torresmo{background:var(--brown);color:#fbeed2;padding:0;overflow:hidden}
+.torresmo-grid{display:grid;grid-template-columns:1.02fr .98fr;align-items:stretch}
+.torresmo-copy{padding:76px 52px 76px max(24px,calc((100vw - 1220px)/2 + 24px));display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.pill-outline{display:inline-flex;align-items:center;gap:9px;border:1.5px solid rgba(239,108,0,.75);color:#ffb066;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;border-radius:999px;padding:9px 18px;margin-bottom:24px}
+.pill-outline::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.torresmo h2{color:#fff;font-size:clamp(2.1rem,4.4vw,3.4rem);margin-bottom:16px}
+.torresmo h2 .script{color:var(--orange);font-size:1.25em;display:block;line-height:1}
+.torresmo p{color:#ecd9b8;font-size:1.08rem;max-width:48ch;margin:0 0 30px}
+.torresmo-photo img{width:100%;height:100%;object-fit:cover;min-height:420px}
+/* sobre — 30 anos do modelo */
+.about-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:60px;align-items:center}
+.about-media{position:relative}
+.about-media img.main{border-radius:24px;width:100%;aspect-ratio:4/3.6;object-fit:cover;box-shadow:var(--shadow)}
+.about-media img.small{position:absolute;right:-14px;bottom:-34px;width:42%;aspect-ratio:1;object-fit:cover;border-radius:20px;border:6px solid var(--paper);box-shadow:var(--shadow)}
+.anos{display:flex;align-items:flex-end;gap:16px;margin-bottom:18px}
+.anos b{font-size:clamp(4.6rem,8vw,7rem);line-height:.9;color:var(--orange);font-weight:900}
+.anos span{font-weight:900;text-transform:uppercase;font-size:1.25rem;line-height:1.2;padding-bottom:10px}
+.about h2{margin-bottom:18px}
+.about p{color:var(--ink2);font-size:1.05rem}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.fact b{display:block;font-size:1.02rem;margin-bottom:4px}
+.fact span{color:var(--ink2);font-size:.94rem}
+.fact .ico{font-size:1.5rem;line-height:1;display:block;margin-bottom:10px}
+/* galeria instagram */
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:26px;justify-content:center}
+.filters button{font:inherit;font-weight:800;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 20px;min-height:46px;cursor:pointer}
+.filters button .n{color:var(--ink2);font-weight:700;margin-left:5px}
+.filters button[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+.filters button[aria-pressed="true"] .n{color:#ffe2c4}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.post[hidden]{display:none}
+.media{position:relative;background:#241105;aspect-ratio:4/3.6;overflow:hidden}
+.media img,.media video{width:100%;height:100%;object-fit:cover}
+.media video{object-fit:contain;background:#000}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.slide.on{opacity:1;pointer-events:auto;position:relative;height:100%}
+.badge{position:absolute;top:12px;left:12px;z-index:3;background:rgba(36,17,5,.85);color:#ffe2c4;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.count{position:absolute;top:12px;right:12px;z-index:3;background:rgba(36,17,5,.85);color:#fff;font-size:.78rem;font-weight:800;padding:6px 11px;border-radius:999px}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:rgba(36,17,5,.75);color:#fff;font-size:1.25rem;cursor:pointer;display:grid;place-items:center}
+.arrow:hover{background:var(--orange)}
+.arrow.prev{left:10px}.arrow.next{right:10px}
+.dots{position:absolute;bottom:12px;left:0;right:0;z-index:3;display:flex;justify-content:center;gap:6px}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55)}
+.dots i.on{background:#fff;width:22px;border-radius:99px}
+.zoom{position:absolute;inset:0;z-index:2;background:none;border:0;cursor:zoom-in;padding:0}
+.sound-btn{position:absolute;right:12px;bottom:56px;z-index:4;border:0;cursor:pointer;font:inherit;font-size:.82rem;font-weight:800;color:#fff;background:rgba(36,17,5,.8);border-radius:999px;padding:9px 14px;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.sound-btn:hover,.sound-btn.on{background:var(--orange)}
+.post .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:9px;flex:1}
+.post time{font-size:.82rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--orange-d)}
+.post .cap{margin:0;color:var(--ink2);white-space:pre-line;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.post .cap.open{-webkit-line-clamp:unset}
+.more{align-self:flex-start;background:none;border:0;font:inherit;font-weight:800;color:var(--orange-d);cursor:pointer;padding:8px 0;min-height:40px}
+.post .orig{margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.post .orig a{font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 0}
+.post .orig a:hover{color:var(--orange-d)}
+.gallery-note{margin-top:26px;color:var(--ink2);text-align:center}
+.ig-status{margin:-8px 0 18px;color:var(--ink2);font-weight:700;text-align:center}
+.ig-wrap{display:grid;grid-template-columns:1.18fr .82fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+.ig-viewer{position:relative;background:#241105;aspect-ratio:4/3.55;overflow:hidden}
+.ig-viewer:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.ig-layer{position:absolute;inset:0;bottom:auto;width:100%;height:calc(100% - 68px);object-fit:contain;opacity:0;transition:opacity .6s ease;pointer-events:none}
+.ig-layer.on{opacity:1}
+video.ig-layer.on{pointer-events:auto}
+.ig-viewer .zoom{z-index:2;bottom:68px}
+.ig-viewer .arrow{width:50px;height:50px;font-size:1.5rem;z-index:4;top:calc(50% - 34px)}
+.ig-seq-badge{position:absolute;top:14px;left:14px;z-index:4;background:var(--orange);color:#fff;font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.ig-type-badge{position:absolute;top:14px;right:14px;z-index:4;background:rgba(36,17,5,.85);color:#ffe2c4;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+.ig-controls{position:absolute;left:0;right:0;bottom:0;height:68px;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#241105}
+.ig-counter{background:rgba(255,226,196,.14);color:#ffe2c4;font-weight:800;padding:9px 16px;border-radius:999px;font-size:.95rem;white-space:nowrap}
+.ig-play{flex:none;white-space:nowrap;border:0;cursor:pointer;font:inherit;font-weight:800;color:#fff;background:var(--orange);border-radius:999px;padding:11px 20px;min-height:46px}
+.ig-play:hover{background:var(--orange-d)}
+.ig-progress{position:absolute;left:0;bottom:63px;height:5px;width:0;background:var(--gold);z-index:5}
+.ig-sound{top:56px;right:12px;left:auto;bottom:auto}
+.ig-control-btns{display:flex;align-items:center;gap:10px;flex:none}
+.ig-full{flex:none;white-space:nowrap;border:0;cursor:pointer;font:inherit;font-weight:800;color:#ffe2c4;background:rgba(255,226,196,.16);border-radius:999px;padding:11px 18px;min-height:46px}
+.ig-full:hover{background:rgba(255,226,196,.3)}
+.badge,.count,.dots,.ig-seq-badge,.ig-type-badge,.g-seq-badge{pointer-events:none}
+.ig-viewer:fullscreen,.ig-viewer:-webkit-full-screen{width:100%;height:100%;aspect-ratio:auto;background:#241105}
+.ig-viewer.ig-expanded{position:fixed;inset:0;z-index:200;width:100%;height:100dvh;aspect-ratio:auto;background:#241105}
+.ig-viewer:fullscreen .ig-controls,.ig-viewer:-webkit-full-screen .ig-controls,.ig-viewer.ig-expanded .ig-controls{height:calc(68px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding-bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.ig-viewer:fullscreen .ig-layer,.ig-viewer:-webkit-full-screen .ig-layer,.ig-viewer.ig-expanded .ig-layer{height:calc(100% - 68px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.ig-viewer:fullscreen .ig-progress,.ig-viewer:-webkit-full-screen .ig-progress,.ig-viewer.ig-expanded .ig-progress{bottom:calc(63px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+video.ig-layer:fullscreen,video.ig-layer:-webkit-full-screen{position:static;width:100%;height:100%;object-fit:contain;background:#000;opacity:1}
+.ig-viewer [hidden],.ig-info [hidden]{display:none!important}
+.ig-info{padding:28px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ig-info time{font-size:.82rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--orange-d)}
+.ig-info h3{font-size:1.35rem}
+.ig-meta{margin:0;font-weight:800;color:var(--orange-d)}
+.ig-cap{margin:0;color:var(--ink2);white-space:pre-line;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.ig-cap.open{-webkit-line-clamp:unset}
+.ig-more{align-self:flex-start;background:none;border:0;font:inherit;font-weight:800;color:var(--orange-d);cursor:pointer;padding:8px 0;min-height:40px}
+.ig-orig{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.ig-orig a{font-weight:800;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:6px 0}
+.ig-orig a:hover{color:var(--orange-d)}
+.ig-hint{color:var(--ink2);font-size:.92rem}
+.ig-grid-wrap{margin-top:28px}
+.ig-grid-wrap[hidden]{display:none}
+.post.on{outline:4px solid var(--orange);outline-offset:-4px}
+.seq-btn{align-self:flex-start;background:none;border:0;font:inherit;font-weight:800;color:var(--orange-d);cursor:pointer;padding:8px 0;min-height:40px;text-align:left}
+/* google */
+.google-sec{background:var(--paper2)}
+.g-summary{display:grid;grid-template-columns:.85fr 1fr 1.15fr;gap:22px;margin-bottom:22px}
+.g-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.g-card h3{font-size:1.15rem;margin-bottom:12px}
+.g-rating{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.g-rating .num{font-weight:900;font-size:4.2rem;line-height:1;color:var(--orange)}
+.stars{color:var(--gold);font-size:1.45rem;letter-spacing:.14em;line-height:1.2}
+.g-rating p{margin:2px 0 14px;color:var(--ink2);font-weight:700}
+.g-rating .btn{width:100%}
+.g-rating .btn + .btn{margin-top:10px}
+.hours{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.hours li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed var(--line);padding-bottom:9px}
+.hours li:last-child{border-bottom:0;padding-bottom:0}
+.hours b{white-space:nowrap}
+.g-info{list-style:none;margin:0;padding:0;display:grid;gap:11px;color:var(--ink2)}
+.g-info b{color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.tags span{background:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:.88rem;font-weight:800;color:var(--ink)}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:52px}
+.review{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px}
+.review .stars{font-size:1.1rem}
+.review p{margin:0;color:var(--ink2);flex:1}
+.review footer{padding:0;text-align:left;color:var(--ink);font-size:.95rem;background:none}
+.review footer span{color:var(--ink2);font-weight:600}
+.review.more-card{align-items:flex-start;justify-content:center;background:var(--brown);color:#fbeed2;border-color:var(--brown)}
+.review.more-card p{color:#ecd9b8;flex:none}
+.review.more-card h3{font-size:1.4rem}
+.g-photos-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin-bottom:24px}
+.g-photos-head h3{font-size:clamp(1.5rem,3vw,2.1rem);color:var(--orange)}
+.g-photos-head p{margin:0;color:var(--ink2);font-weight:700}
+.g-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.gphoto{border:0;padding:0;margin:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--card);aspect-ratio:1;display:block;width:100%}
+.gphoto[hidden]{display:none}
+.gphoto img{width:100%;height:100%;object-fit:cover;transition:transform .2s ease}
+.gphoto:hover img{transform:scale(1.05)}
+.g-more-wrap{text-align:center;margin-top:28px}
+.g-note{margin-top:20px;color:var(--ink2);text-align:center}
+.g-viewer{position:relative;background:#241105;border-radius:24px;overflow:hidden;aspect-ratio:16/9;box-shadow:var(--shadow);border:6px solid var(--card)}
+.g-viewer:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.g-slide{position:absolute;inset:0;bottom:auto;width:100%;height:calc(100% - 68px);object-fit:contain;opacity:0;transition:opacity .6s ease}
+.g-viewer .zoom{bottom:68px}
+.g-slide.on{opacity:1}
+.g-viewer .arrow{width:50px;height:50px;font-size:1.5rem;z-index:4;top:calc(50% - 34px)}
+.g-seq-badge{position:absolute;top:14px;left:14px;z-index:4;background:var(--orange);color:#fff;font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.g-controls{position:absolute;left:0;right:0;bottom:0;height:68px;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#241105}
+.g-counter{background:rgba(255,226,196,.14);color:#ffe2c4;font-weight:800;padding:9px 16px;border-radius:999px;font-size:.95rem;white-space:nowrap}
+.g-play{flex:none;white-space:nowrap;border:0;cursor:pointer;font:inherit;font-weight:800;color:#fff;background:var(--orange);border-radius:999px;padding:11px 20px;min-height:46px}
+.g-play:hover{background:var(--orange-d)}
+.g-progress{position:absolute;left:0;bottom:63px;height:5px;width:0;background:var(--gold);z-index:5}
+.g-grid-wrap{margin-top:26px}
+.g-grid-wrap[hidden]{display:none}
+.gphoto.on{outline:4px solid var(--orange);outline-offset:-4px}
+/* onde estamos — seção laranja do modelo */
+.contact{background:var(--orange);color:#fff;text-align:center;padding:88px 0}
+.contact .script{font-size:clamp(2.8rem,6vw,4.4rem);line-height:1}
+.contact h2{color:#fff;font-size:clamp(2.2rem,5.4vw,4rem);margin:10px 0 20px}
+.contact .addr{font-size:1.12rem;font-weight:600;margin:0 0 34px}
+.hour-boxes{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-bottom:16px}
+.hour-box{background:rgba(120,45,0,.28);border:1px solid rgba(255,255,255,.45);border-radius:18px;padding:18px 34px;min-width:240px}
+.hour-box small{display:block;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;margin-bottom:4px}
+.hour-box b{font-size:1.7rem;font-weight:900}
+.contact .note{opacity:.92;margin:0 0 34px}
+.contact-cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.btn-cream{background:var(--paper);color:var(--ink)}
+.btn-cream:hover{background:#fff}
+.btn-dark{background:var(--brown2);color:#fff}
+.btn-dark:hover{background:#1d0d01}
+.btn-dark svg{color:#4ade80}
+.contact-pills{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+.contact-pills a{border:1.5px solid rgba(255,255,255,.65);color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:11px 22px;min-height:46px;display:inline-flex;align-items:center;gap:8px}
+.contact-pills a:hover{background:rgba(255,255,255,.16)}
+/* rodapé marrom do modelo */
+footer{background:var(--brown);color:#ecd9b8;padding:70px 0 120px;text-align:center}
+footer .flogo{width:190px;height:190px;object-fit:contain;margin:0 auto 6px;filter:drop-shadow(0 14px 24px rgba(0,0,0,.4))}
+footer .script{font-size:4rem;color:var(--paper);line-height:1.05}
+footer .fsub{letter-spacing:.34em;text-transform:uppercase;font-weight:800;font-size:.78rem;color:#ffb066;margin:8px 0 34px}
+.footer-pills{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:36px}
+.footer-pills a{border:1.5px solid rgba(255,176,102,.55);color:#fbeed2;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 24px;min-height:48px;display:inline-flex;align-items:center;gap:9px}
+.footer-pills a:hover{background:rgba(255,176,102,.14)}
+footer p{margin:4px 0;font-size:.95rem}
+.float-wa{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 14px 30px rgba(0,0,0,.32);text-decoration:none}
+.float-wa svg{width:32px;height:32px;fill:#fff}
+.float-wa:hover{background:var(--wa-d)}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(24,11,2,.94);display:none;place-items:center;padding:22px}
+.lightbox.open{display:grid}
+.lightbox img{max-width:min(920px,100%);max-height:84vh;border-radius:16px;object-fit:contain}
+.lb-close{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:1.4rem;cursor:pointer}
+.lb-cap{color:#ffe2c4;text-align:center;margin-top:14px;font-weight:700}
+@media (max-width:1020px){
+  .nav-left a:nth-child(2){display:none}
+  .hero-row{grid-template-columns:170px 1fr;gap:22px}
+  .hero-logo img{width:170px;height:170px}
+}
+@media (max-width:900px){
+  .bar{grid-template-columns:auto 1fr auto}
+  .nav-left{display:none}
+  .brand{justify-self:start}
+  .nav-right a:not(.btn){display:none}
+  .hero{grid-template-columns:1fr}
+  .hero-copy{padding:44px 24px 40px}
+  .hero-photo img{aspect-ratio:16/9}
+  .torresmo-grid{grid-template-columns:1fr}
+  .torresmo-copy{padding:56px 24px 44px}
+  .torresmo-photo img{min-height:0;aspect-ratio:16/10}
+  .about-grid{grid-template-columns:1fr;gap:64px}
+  .grid-products,.gallery{grid-template-columns:repeat(2,1fr)}
+  .g-summary{grid-template-columns:1fr 1fr}
+  .g-rating{grid-column:1/-1}
+  .reviews{grid-template-columns:repeat(2,1fr)}
+  .g-grid{grid-template-columns:repeat(4,1fr)}
+  .ig-wrap{grid-template-columns:1fr}
+  .ig-info{padding:22px}
+  .ig-cap{-webkit-line-clamp:5}
+  section{padding:58px 0}
+  .torresmo{padding:0}
+}
+@media (max-width:560px){
+  .wrap{width:calc(100% - 32px)}
+  .brand img{width:46px;height:46px}
+  .brand .script{font-size:1.7rem}
+  .bar .btn{padding:10px 14px;font-size:.78rem}
+  .hero-script{font-size:5rem}
+  .hero-row{grid-template-columns:1fr;gap:18px}
+  .hero-logo img{width:190px;height:190px;margin-inline:auto}
+  .hero h1,.hero-row p{text-align:center}
+  .eyebrow{display:block;text-align:center}
+  .hero-script{text-align:center}
+  .hero-cta .btn{flex:1 1 100%}
+  .hero-meta{justify-content:center;text-align:center}
+  .grid-products,.gallery{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+  .sec-head h2{gap:14px}
+  .sec-head h2::before,.sec-head h2::after{min-width:12px}
+  .media{aspect-ratio:4/3.4}
+  .g-summary,.reviews{grid-template-columns:1fr}
+  .g-grid{grid-template-columns:repeat(3,1fr);gap:8px}
+  .gphoto{border-radius:10px}
+  .g-viewer{aspect-ratio:4/3.3;border-width:4px;border-radius:18px}
+  .g-viewer .arrow{width:44px;height:44px}
+  .g-controls{padding:10px 12px}
+  .g-counter{font-size:.88rem;padding:8px 13px}
+  .g-play{padding:10px 16px}
+  .hours li{flex-wrap:wrap}
+  .ig-viewer{aspect-ratio:1/1.02}
+  .ig-viewer .arrow{width:44px;height:44px}
+  .ig-controls{padding:10px 12px}
+  .ig-counter{font-size:.88rem;padding:8px 13px}
+  .ig-play{padding:10px 14px}
+  .ig-full{padding:10px 13px}
+  .ig-control-btns{gap:8px}
+  .ig-info{padding:20px}
+  .ig-sound{top:52px}
+  .hour-box{min-width:0;flex:1 1 100%}
+  .contact-cta .btn{flex:1 1 100%}
+  .anos span{font-size:1.05rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <nav class="nav-left" aria-label="Navegação principal">
+      <a href="#sabores">Destaques</a>
+      <a href="#torresmo">Torresmo</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#galeria">Galeria</a>
+    </nav>
+    <a class="brand" href="#inicio" aria-label="Panificadora Santos — início">
+      <img src="assets/logo-transparente.png" alt="Logotipo da Panificadora Santos — desde 1996, 30 anos">
+      <span class="script">Santos</span>
+    </a>
+    <nav class="nav-right" aria-label="Contato">
+      <a href="#contato">Onde estamos</a>
+      <a class="btn btn-wa" href="https://wa.me/5541998531272?text=Ol%C3%A1%2C%20Panificadora%20Santos!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg> Pedir agora</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">Panificadora &amp; Confeitaria</span>
+      <div class="script hero-script">Santos</div>
+      <div class="hero-row">
+        <figure class="hero-logo">
+          <img src="assets/logo-transparente.png" alt="Logotipo da Panificadora Santos — brasão dourado com pão e espigas de trigo, desde 1996, 30 anos de tradição" width="1024" height="1024" fetchpriority="high">
+        </figure>
+        <div>
+          <h1>Pão quente, doce fresco e <em>tradição desde 1996</em> no Bairro Alto</h1>
+          <p>Quem passa pela Alberico Flores Bueno conhece: o cheiro do pão saindo do forno, a vitrine cheia de doces fresquinhos, o torresmo de quarta e o ótimo atendimento da equipe.</p>
+        </div>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-wa" href="https://wa.me/5541998531272?text=Ol%C3%A1%2C%20Panificadora%20Santos!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg> Pedir no WhatsApp</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/panisantos_/" target="_blank" rel="noopener">◎ @panisantos_</a>
+      </div>
+      <div class="hero-meta">
+        <span><i>📍</i> Rua Alberico Flores Bueno, 2313 — Bairro Alto, Curitiba</span>
+        <span><i>📞</i> (41) 99853-1272</span>
+        <span><i>🕖</i> Seg a sex 7h–20h30 · Sáb e dom 7h–20h</span>
+        <span><i>★</i> 4,5 no Google · 929 avaliações</span>
+      </div>
+    </div>
+    <div class="hero-photo"><img src="assets/posts/DRX7i25EZub.jpg" alt="Fileiras de pães dourados fresquinhos na Panificadora Santos" fetchpriority="high"></div>
+  </div>
+
+  <!-- SABORES -->
+  <section id="sabores" class="products">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>O que sai do forno</h2>
+        <p class="lead">Produtos frescos todos os dias, do pão quentinho da manhã à sobremesa do fim de tarde. É só chamar no WhatsApp e garantir o seu.</p>
+      </div>
+      <div class="grid-products" id="products"></div>
+    </div>
+  </section>
+
+  <!-- TORRESMO -->
+  <section id="torresmo" class="torresmo">
+    <div class="torresmo-grid">
+      <div class="torresmo-copy">
+        <span class="pill-outline" id="torresmoPill">Toda quarta-feira · Quarta do torresmo</span>
+        <h2><span class="script">quarta é dia de</span> Torresmo famoso da Santos</h2>
+        <p>Ele tem dia marcado: toda quarta-feira sai o torresmo famoso da Santos, elogiado por quem prova — “na quarta tem o famoso torresmo e que é excelente”, conta um cliente no Google. Garanta o seu reservando no WhatsApp.</p>
+        <a class="btn btn-wa" href="https://wa.me/5541998531272?text=Ol%C3%A1%2C%20Panificadora%20Santos!%20Quero%20reservar%20meu%20torresmo%20de%20quarta." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg> Reservar meu torresmo</a>
+      </div>
+      <div class="torresmo-photo"><img src="assets/posts/C50_MrIuG2T.jpg" alt="Torresmo crocante da Panificadora Santos, novidade de todas as quartas-feiras" loading="lazy"></div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre" class="about">
+    <div class="wrap about-grid">
+      <div class="about-media">
+        <img class="main" src="assets/posts/DgzujLJJQ1r_4.jpg" alt="Bolo de coco com morangos na vitrine da Panificadora Santos" loading="lazy">
+        <img class="small" src="assets/posts/DgzujLJJQ1r_2.jpg" alt="Bolo de morango com chantilly da Panificadora Santos" loading="lazy">
+      </div>
+      <div>
+        <div class="anos"><b>30</b><span>anos de tradição<br>desde 1996</span></div>
+        <h2>Uma padaria de bairro, do jeito que tem que ser</h2>
+        <p>Desde 1996 na Rua Alberico Flores Bueno, a Panificadora e Confeitaria Santos faz parte da rotina do Bairro Alto: o pão do café da manhã, a tortinha da sobremesa, o bolo do aniversário e o café da tarde com a família.</p>
+        <p>Em dezembro de 2026, a casa celebrou <strong>30 anos de história</strong> com uma festa especial — costela assada no fogo de chão e muito sabor, do jeito que a Santos gosta de reunir as pessoas.</p>
+        <div class="facts">
+          <div class="fact"><span class="ico">🥖</span><b>Panificação diária</b><span>Pães e salgados fresquinhos para o dia a dia.</span></div>
+          <div class="fact"><span class="ico">🎂</span><b>Confeitaria e encomendas</b><span>Bolo de aniversário é aqui — aceitamos encomendas.</span></div>
+          <div class="fact"><span class="ico">🍓</span><b>Sobremesas da vitrine</b><span>Tortinhas de morango, de limão e doces fresquinhos.</span></div>
+          <div class="fact"><span class="ico">🔥</span><b>Torresmo de quarta</b><span>Toda quarta-feira tem aquele torresmo raiz.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section id="galeria">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Instagram @panisantos_</span><h2>Fotos e reels em sequência</h2>
+        <p class="lead">As 27 publicações do nosso Instagram tocando em sequência, uma após a outra — fotos, carrosséis e reels, com a legenda, a data e o link do post original.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar publicações">
+        <button type="button" data-filter="todos" aria-pressed="true">Todos<span class="n">27</span></button>
+        <button type="button" data-filter="foto" aria-pressed="false">Fotos<span class="n">16</span></button>
+        <button type="button" data-filter="reel" aria-pressed="false">Reels<span class="n">5</span></button>
+        <button type="button" data-filter="carrossel" aria-pressed="false">Carrosséis<span class="n">6</span></button>
+      </div>
+      <p class="ig-status" id="igCount">Tocando em sequência, uma após a outra · item 1 de 41</p>
+      <div class="ig-wrap">
+        <div class="ig-viewer" id="igViewer" tabindex="0" role="region" aria-label="Fotos e reels do Instagram em sequência. Use as setas para navegar, toque na foto para ampliar, no botão Som para ouvir o reel e no botão Tela cheia para ver o reel em tela cheia.">
+          <img class="ig-layer on" id="igImgA" src="assets/posts/DgzujLJJQ1r_1.jpg" alt="Publicação do Instagram @panisantos_ de 11 de dezembro de 2026">
+          <img class="ig-layer" id="igImgB" src="assets/logo-destaque.png" alt="" aria-hidden="true">
+          <video class="ig-layer" id="igVideo" controls muted playsinline preload="none" poster="assets/posts/DgkjEZth5Jv.jpg" aria-label="Reel do Instagram da Panificadora Santos"></video>
+          <button class="zoom" type="button" id="igZoom" data-zoom="assets/posts/DgzujLJJQ1r_1.jpg" data-cap="11 de dezembro de 2026" aria-label="Ampliar foto atual do Instagram"></button>
+          <button class="sound-btn ig-sound" type="button" id="igSound" aria-label="Ativar som do reel" hidden>🔇 Som</button>
+          <span class="ig-seq-badge" id="igSeqBadge">▶ Em sequência</span>
+          <span class="ig-type-badge" id="igTypeBadge">Carrossel</span>
+          <button class="arrow prev" type="button" id="igPrev" aria-label="Publicação anterior">‹</button>
+          <button class="arrow next" type="button" id="igNext" aria-label="Próxima publicação">›</button>
+          <div class="ig-controls">
+            <span class="ig-counter" id="igCounter">1 de 41</span>
+            <div class="ig-control-btns">
+              <button class="ig-full" type="button" id="igFull" aria-label="Ver reel em tela cheia" hidden>⛶ Tela cheia</button>
+              <button class="ig-play" type="button" id="igPlay" aria-pressed="true">⏸ Pausar</button>
+            </div>
+          </div>
+          <div class="ig-progress" id="igProgress" aria-hidden="true"></div>
+        </div>
+        <aside class="ig-info" aria-live="off">
+          <time id="igDate">11 de dezembro de 2026</time>
+          <h3 id="igTitle">Carrossel do Instagram</h3>
+          <p class="ig-meta" id="igMeta">Publicação 1 de 27 · foto 1 de 4 do carrossel</p>
+          <p class="ig-cap" id="igCap"></p>
+          <button class="ig-more" type="button" id="igCapMore" hidden>Ver legenda completa</button>
+          <div class="ig-orig">
+            <a id="igLink" href="https://www.instagram.com/p/DgzujLJJQ1r/" target="_blank" rel="noopener">Ver no Instagram ↗</a>
+            <span class="ig-hint" id="igHint">Toque na foto para ampliar</span>
+          </div>
+        </aside>
+      </div>
+      <div class="g-more-wrap">
+        <button class="btn btn-red" type="button" id="igToggle" aria-expanded="false" aria-controls="igGridWrap">Ver todas as 27 publicações</button>
+      </div>
+      <div class="ig-grid-wrap" id="igGridWrap" hidden>
+        <div class="gallery" id="gallery"></div>
+      </div>
+      <p class="gallery-note">Siga <a href="https://www.instagram.com/panisantos_/" target="_blank" rel="noopener"><strong>@panisantos_</strong></a> para ver as novidades da vitrine em primeira mão.</p>
+    </div>
+  </section>
+
+  <!-- GOOGLE -->
+  <section id="google" class="google-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Perfil no Google</span><h2>4,5 ★ e 130 fotos no Google</h2>
+        <p class="lead">Reunimos aqui tudo o que está no perfil da Santos no Google Maps: a nota, os horários, as avaliações dos clientes e todas as 130 fotos da galeria, tocando em sequência uma após a outra. O perfil ainda não tem publicações do proprietário — o conteúdo é dos clientes que passam por aqui.</p>
+      </div>
+
+      <div class="g-summary">
+        <div class="g-card g-rating">
+          <span class="num">4,5</span>
+          <span class="stars" role="img" aria-label="Nota 4,5 de 5 estrelas no Google">★★★★★</span>
+          <p>929 avaliações no Google</p>
+          <a class="btn btn-red" href="https://www.google.com/maps/place/Panificadora+Santos/@-25.4123297,-49.2010571,17z/data=!3m1!4b1!4m6!3m5!1s0x94dcef6234293725:0xa867c8ecac55a61d!8m2!3d-25.4123297!4d-49.2010571!16s%2Fg%2F1th0zhvs" target="_blank" rel="noopener">Ver no Google</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/place/Panificadora+Santos/@-25.4123297,-49.2010571,17z/data=!3m1!4b1!4m6!3m5!1s0x94dcef6234293725:0xa867c8ecac55a61d!8m2!3d-25.4123297!4d-49.2010571!16s%2Fg%2F1th0zhvs" target="_blank" rel="noopener">Avaliar no Google</a>
+        </div>
+        <div class="g-card">
+          <h3>🕖 Horários</h3>
+          <ul class="hours">
+            <li><span>Segunda a sexta</span><b>7h às 20h30</b></li>
+            <li><span>Sábado</span><b>7h às 20h</b></li>
+            <li><span>Domingo</span><b>7h às 20h</b></li>
+          </ul>
+          <p style="color:var(--ink2);margin:16px 0 0">Aberta todos os dias, do café da manhã ao café da tarde.</p>
+        </div>
+        <div class="g-card">
+          <h3>📍 No perfil do Google</h3>
+          <ul class="g-info">
+            <li><b>Rua Alberico Flores Bueno, 2313</b> — Bairro Alto, Curitiba/PR, 82820-070 <span>(no Instagram e no CNPJ o número aparece como 2299)</span></li>
+            <li><b>Telefone:</b> (41) 99853-1272</li>
+            <li><b>Preço:</b> R$ 20–40 por pessoa</li>
+          </ul>
+          <div class="tags" aria-label="Serviços e acessibilidade">
+            <span>Refeição no local</span><span>Para viagem</span><span>Entrada acessível</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reviews" aria-label="Avaliações de clientes no Google">
+        <article class="review">
+          <span class="stars" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+          <p>“Ótimas opções de doces e salgados. Na quarta tem o famoso torresmo e que é excelente!! Super recomendo”</p>
+          <footer><strong>Gabriel Carlos Vieira</strong> <span>· há 2 meses</span></footer>
+        </article>
+        <article class="review">
+          <span class="stars" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+          <p>“Estou gostando dessa panificadora, o pão de queijo e salgados são muito bons, e bem recheados”</p>
+          <footer><strong>Gabriel</strong> <span>· há uma semana</span></footer>
+        </article>
+        <article class="review">
+          <span class="stars" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+          <p>“Melhor panificadora do bairro! Pão de queijo maravilhoso e atendimento nota 10.”</p>
+          <footer><strong>Josiane</strong> <span>· há 7 meses</span></footer>
+        </article>
+        <article class="review">
+          <span class="stars" role="img" aria-label="4 de 5 estrelas">★★★★☆</span>
+          <p>“Boa panificadora, produtos frescos. O torresmo de quarta é o destaque.”</p>
+          <footer><strong>Samir</strong> <span>· há 5 meses</span></footer>
+        </article>
+        <article class="review">
+          <span class="stars" role="img" aria-label="4 de 5 estrelas">★★★★☆</span>
+          <p>“Pão francês muito bom, salgados gostosos. Atendimento deixa a desejar um pouco.”</p>
+          <footer><strong>Oj</strong> <span>· há 4 meses</span></footer>
+        </article>
+        <article class="review more-card">
+          <h3>Já provou?</h3>
+          <p>Conte como foi no Google e ajude quem ainda não conhece a Santos.</p>
+          <a class="btn btn-wa" href="https://www.google.com/maps/place/Panificadora+Santos/@-25.4123297,-49.2010571,17z/data=!3m1!4b1!4m6!3m5!1s0x94dcef6234293725:0xa867c8ecac55a61d!8m2!3d-25.4123297!4d-49.2010571!16s%2Fg%2F1th0zhvs" target="_blank" rel="noopener">Avaliar no Google</a>
+        </article>
+      </div>
+
+      <div class="g-photos-head">
+        <h3>Fotos do Google</h3>
+        <p id="gCount">Tocando em sequência, uma após a outra · foto 1 de 130</p>
+      </div>
+      <div class="g-viewer" id="gViewer" tabindex="0" role="region" aria-label="Fotos do Google em sequência. Use as setas para navegar e toque na foto para ampliar.">
+        <img class="g-slide on" id="gImgA" src="assets/google/google-maps-001.jpg" alt="Foto 1 de 130 do perfil da Panificadora Santos no Google">
+        <img class="g-slide" id="gImgB" src="assets/logo-destaque.png" alt="" aria-hidden="true">
+        <button class="zoom" type="button" id="gZoom" data-zoom="assets/google/google-maps-001.jpg" data-cap="Foto 1 de 130 do perfil da Panificadora Santos no Google" aria-label="Ampliar foto atual do Google"></button>
+        <span class="g-seq-badge" id="gSeqBadge">▶ Em sequência</span>
+        <button class="arrow prev" type="button" id="gPrev" aria-label="Foto anterior">‹</button>
+        <button class="arrow next" type="button" id="gNext" aria-label="Próxima foto">›</button>
+        <div class="g-controls">
+          <span class="g-counter" id="gCounter">Foto 1 de 130</span>
+          <button class="g-play" type="button" id="gPlay" aria-pressed="true">⏸ Pausar</button>
+        </div>
+        <div class="g-progress" id="gProgress" aria-hidden="true"></div>
+      </div>
+      <div class="g-more-wrap">
+        <button class="btn btn-red" type="button" id="gToggle" aria-expanded="false" aria-controls="googleGridWrap">Ver todas as 130 fotos</button>
+      </div>
+      <div class="g-grid-wrap" id="googleGridWrap" hidden>
+        <div class="g-grid" id="googleGrid"></div>
+      </div>
+      <p class="g-note">Fotos publicadas por clientes e pelo Google no perfil da Panificadora Santos no Google Maps.</p>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato" class="contact">
+    <div class="wrap">
+      <div class="script">vem pra cá!</div>
+      <h2>Estamos no Bairro Alto, em Curitiba</h2>
+      <p class="addr">Rua Alberico Flores Bueno, 2313<br>Bairro Alto — Curitiba/PR · 82820-070</p>
+      <div class="hour-boxes">
+        <div class="hour-box"><small>Segunda a sexta</small><b>07:00 – 20:30</b></div>
+        <div class="hour-box"><small>Sábado e domingo</small><b>07:00 – 20:00</b></div>
+      </div>
+      <p class="note">Em feriados, os horários podem ser diferentes.</p>
+      <div class="contact-cta">
+        <a class="btn btn-cream" href="https://www.google.com/maps/search/?api=1&query=Panificadora+Santos+Rua+Alberico+Flores+Bueno+2313+Bairro+Alto+Curitiba+PR" target="_blank" rel="noopener">📍 Como chegar</a>
+        <a class="btn btn-dark" href="https://wa.me/5541998531272?text=Ol%C3%A1%2C%20Panificadora%20Santos!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg> (41) 99853-1272</a>
+      </div>
+      <div class="contact-pills">
+        <a href="https://www.instagram.com/panisantos_/" target="_blank" rel="noopener">◎ @panisantos_ no Instagram</a>
+        <a href="https://www.google.com/maps/place/Panificadora+Santos/@-25.4123297,-49.2010571,17z/data=!3m1!4b1!4m6!3m5!1s0x94dcef6234293725:0xa867c8ecac55a61d!8m2!3d-25.4123297!4d-49.2010571!16s%2Fg%2F1th0zhvs" target="_blank" rel="noopener">★ 4,5 no Google · 929 avaliações</a>
+        <a href="#galeria">Ver fotos e reels</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="flogo" src="assets/logo-transparente.png" alt="Logotipo da Panificadora Santos — desde 1996, 30 anos">
+    <div class="script">Santos</div>
+    <div class="fsub">Panificadora &amp; Confeitaria · Desde 1996</div>
+    <div class="footer-pills">
+      <a href="https://wa.me/5541998531272?text=Ol%C3%A1%2C%20Panificadora%20Santos!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">WhatsApp (41) 99853-1272</a>
+      <a href="https://www.instagram.com/panisantos_/" target="_blank" rel="noopener">◎ @panisantos_</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Panificadora+Santos+Rua+Alberico+Flores+Bueno+2313+Bairro+Alto+Curitiba+PR" target="_blank" rel="noopener">📍 Rua Alberico Flores Bueno, 2313</a>
+    </div>
+    <p>Panificadora Santos · Rua Alberico Flores Bueno, 2313 — Bairro Alto, Curitiba/PR · 82820-070</p>
+    <p>Segunda a sexta, 07:00–20:30 · Sábado e domingo, 07:00–20:00</p>
+    <p>Desde 1996 servindo o bairro — 30 anos de tradição.</p>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/5541998531272?text=Ol%C3%A1%2C%20Panificadora%20Santos!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp (41) 99853-1272">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+</a>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button class="lb-close" id="lbClose" aria-label="Fechar foto ampliada">✕</button>
+  <figure style="margin:0;text-align:center">
+    <img id="lbImg" src="assets/logo-destaque.png" alt="">
+    <figcaption class="lb-cap" id="lbCap"></figcaption>
+  </figure>
+</div>
+
+<script>
+var WA = "https://wa.me/5541998531272?text=";
+var products = [
+  {img:"assets/posts/DRX7i25EZub.jpg", alt:"Fileiras de pães dourados fresquinhos", title:"Pães fresquinhos", text:"Pão francês e variedades de panificação para o café da manhã e o café da tarde.", msg:"Olá, Panificadora Santos! Quero saber sobre os pães de hoje."},
+  {img:"assets/posts/DgzujLJJQ1r_2.jpg", alt:"Bolo de morango com chantilly", title:"Sobremesas e tortinhas", text:"Tortinhas de morango, de limão e sobremesas fresquinhas que saem na vitrine toda semana.", msg:"Olá, Panificadora Santos! Quais sobremesas tem hoje na vitrine?"},
+  {img:"assets/posts/C0oxiYTu04E.jpg", alt:"Arte do bolo de aniversário de chocolate da Santos", title:"Bolos e encomendas", text:"Seu bolo de aniversário é aqui. Aceitamos encomendas para comemorações.", msg:"Olá, Panificadora Santos! Quero encomendar um bolo de aniversário."},
+  {img:"assets/posts/C3Ai_jBuzjj.jpg", alt:"Café com pão de queijo na Panificadora Santos", title:"Café com pão de queijo", text:"Na Pani Santos tem café com pão de queijo — e muito mais para acompanhar.", msg:"Olá, Panificadora Santos! Quero um café com pão de queijo."},
+  {img:"assets/posts/C50_MrIuG2T.jpg", alt:"Torresmo crocante, novidade de todas as quartas", title:"Torresmo de quarta", text:"Toda quarta-feira tem aquele torresmo raiz que os clientes amam.", msg:"Olá, Panificadora Santos! Hoje tem torresmo? Quero garantir o meu."},
+  {img:"assets/posts/DVljq_ctuY_.jpg", alt:"Costela assada no fogo de chão em frente à Santos", title:"Frango, costela e fogo de chão", text:"Em datas especiais, frango e costela assados no fogo de chão, em parceria com assadores da região.", msg:"Olá, Panificadora Santos! Quando é o próximo frango e costela?"}
+];
+document.getElementById("products").innerHTML = products.map(function(p){
+  return '<article class="pcard"><img src="'+p.img+'" alt="'+p.alt+'" loading="lazy">' +
+    '<div class="body"><h3>'+p.title+'</h3><p>'+p.text+'</p>' +
+    '<a class="order" href="'+WA+encodeURIComponent(p.msg)+'" target="_blank" rel="noopener">Pedir no WhatsApp →</a></div></article>';
+}).join("");
+
+/* Todas as 27 publicações de @panisantos_ (mais recentes primeiro) */
+function img(code){return {t:"img",src:"assets/posts/"+code+".jpg"}}
+function vid(code,poster){return {t:"vid",src:"assets/videos/"+code+".mp4",poster:"assets/posts/"+(poster||code)+".jpg"}}
+var posts = [
+ {type:"carrossel",date:"11 de dezembro de 2026",code:"DgzujLJJQ1r",cap:"Sextou, com várias sobremesas fresquinhas aqui na pani Santos 🍓❤️🤌🏻",media:[img("DgzujLJJQ1r_1"),img("DgzujLJJQ1r_2"),img("DgzujLJJQ1r_3"),img("DgzujLJJQ1r_4")]},
+ {type:"reel",date:"5 de dezembro de 2026",code:"DgkjEZth5Jv",cap:"Hoje é dia de comemorar! 🎉🔥\n\nEm celebração aos 30 anos da Panificadora Santos, uma festa especial com muito sabor e tradição!\n\nE quem está preparando o verdadeiro churrasco gaúcho é o Jorge, do Sítio dos Parceiros da Amizade com aquela deliciosa costela assada no fogo de chão! 🥩🔥\n\nUma tradição que reúne pessoas, celebra histórias e proporciona momentos especiais!\n\nParabéns, Panificadora Santos, pelos 30 anos de história!\n\nGmais 360 Tour – registrando momentos que merecem ser lembrados! ❤️",media:[vid("DgkjEZth5Jv")]},
+ {type:"reel",date:"1 de abril de 2026",code:"DWl-9iSEczG",cap:"A Panificadora Santos agradece de coração a preferência e o carinho de todos os nossos clientes! 💛\n\nE já fica o convite: toda quarta-feira tem aquele torresmo raiz que vocês amam!\n\nEstamos localizados no Bairro Alto, Rua Alberico Flores Bueno, 2313.\n\nVenha nos visitar! Estamos na RPC. 🚀 #rpc",media:[vid("DWl-9iSEczG")]},
+ {type:"reel",date:"7 de março de 2026",code:"DVljq_ctuY_",cap:"Os assadores vieram de Mandirituba e estão trabalhando desde às quatro da manhã: 40 pontas de costela assadas no fogo de chão, numa parceria com a Panificadora Santos, no Bairro Alto.\n\n#curitiba #costela #costeladechaocuritiba",media:[vid("DVljq_ctuY_")]},
+ {type:"foto",date:"27 de novembro de 2025",code:"DRkata7EUbt",cap:"Tortinhas de limão uma delícia",media:[img("DRkata7EUbt")]},
+ {type:"foto",date:"27 de novembro de 2025",code:"DRkaduoERtH",cap:"",media:[img("DRkaduoERtH")]},
+ {type:"foto",date:"25 de novembro de 2025",code:"DRe2Pe9EQPG",cap:"",media:[img("DRe2Pe9EQPG")]},
+ {type:"reel",date:"23 de novembro de 2025",code:"DRZuTOiESyz",cap:"",media:[vid("DRZuTOiESyz")]},
+ {type:"carrossel",date:"22 de novembro de 2025",code:"DRX734YEUKt",cap:"",media:[img("DRX734YEUKt_1"),img("DRX734YEUKt_2")]},
+ {type:"foto",date:"22 de novembro de 2025",code:"DRX7i25EZub",cap:"",media:[img("DRX7i25EZub")]},
+ {type:"foto",date:"22 de novembro de 2025",code:"DRXfJ-0Ectj",cap:"",media:[img("DRXfJ-0Ectj")]},
+ {type:"foto",date:"5 de agosto de 2025",code:"DM-1Wh2sW8i",cap:"",media:[img("DM-1Wh2sW8i")]},
+ {type:"reel",date:"9 de maio de 2025",code:"DJb7rxVxCE-",cap:"Miltão experimentando o melhor torresmo",media:[vid("DJb7rxVxCE-")]},
+ {type:"foto",date:"16 de abril de 2024",code:"C50_MrIuG2T",cap:"",media:[img("C50_MrIuG2T")]},
+ {type:"foto",date:"6 de fevereiro de 2024",code:"C3Ai_jBuzjj",cap:"",media:[img("C3Ai_jBuzjj")]},
+ {type:"foto",date:"29 de dezembro de 2023",code:"C1ceQk0uapI",cap:"",media:[img("C1ceQk0uapI")]},
+ {type:"foto",date:"23 de dezembro de 2023",code:"C1MXggKuhjZ",cap:"",media:[img("C1MXggKuhjZ")]},
+ {type:"foto",date:"19 de dezembro de 2023",code:"C1CkfTwOaGh",cap:"",media:[img("C1CkfTwOaGh")]},
+ {type:"foto",date:"9 de dezembro de 2023",code:"C0oxiYTu04E",cap:"",media:[img("C0oxiYTu04E")]},
+ {type:"carrossel",date:"4 de dezembro de 2023",code:"C0cPB9yuDKp",cap:"Pani santos de cara nova 🎄🎄",media:[img("C0cPB9yuDKp_1"),img("C0cPB9yuDKp_2"),img("C0cPB9yuDKp_3")]},
+ {type:"foto",date:"16 de novembro de 2023",code:"CzucBVfuT3s",cap:"",media:[img("CzucBVfuT3s")]},
+ {type:"foto",date:"14 de novembro de 2023",code:"CzobLuAuD2Z",cap:"",media:[img("CzobLuAuD2Z")]},
+ {type:"foto",date:"31 de outubro de 2023",code:"CzEVfDgui3u",cap:"",media:[img("CzEVfDgui3u")]},
+ {type:"carrossel",date:"31 de maio de 2023",code:"Cs6yvHRPQ0Z",cap:"Venha garantir seu café da tarde 😋☕️",media:[img("Cs6yvHRPQ0Z_1"),img("Cs6yvHRPQ0Z_2"),img("Cs6yvHRPQ0Z_3"),img("Cs6yvHRPQ0Z_4"),img("Cs6yvHRPQ0Z_5"),img("Cs6yvHRPQ0Z_6")]},
+ {type:"carrossel",date:"14 de abril de 2023",code:"CrBo1jhMP72",cap:"Temos várias variedades!!",media:[vid("CrBo1jhMP72_1"),vid("CrBo1jhMP72_2")]},
+ {type:"foto",date:"14 de abril de 2023",code:"CrBchHQsrQV",cap:"Bomba de chocolate fresquinhas!!",media:[img("CrBchHQsrQV")]},
+ {type:"carrossel",date:"14 de abril de 2023",code:"CrBaw0ks5f9",cap:"Tortinhas maravilhosas para sobremesas 😋🍓",media:[img("CrBaw0ks5f9_1"),img("CrBaw0ks5f9_2"),img("CrBaw0ks5f9_3")]}
+];
+var labels = {foto:"Foto",reel:"▶ Reel",carrossel:"Carrossel"};
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+document.getElementById("gallery").innerHTML = posts.map(function(p,idx){
+  var slides = p.media.map(function(m,i){
+    var inner = m.t==="vid"
+      ? '<video controls muted loop playsinline preload="none" poster="'+m.poster+'" aria-label="Vídeo do Instagram da Panificadora Santos, '+p.date+'"><source src="'+m.src+'" type="video/mp4"></video><button class="sound-btn" type="button" aria-label="Ativar som do vídeo">🔇 Som</button>'
+      : '<img src="'+m.src+'" alt="Publicação do Instagram @panisantos_ de '+p.date+(p.cap?": "+esc(p.cap.split("\n")[0]):"")+'" loading="lazy"><button class="zoom" type="button" data-zoom="'+m.src+'" data-cap="'+esc(p.date+(p.cap?" — "+p.cap.split("\n")[0]:""))+'" aria-label="Ampliar foto de '+p.date+'"></button>';
+    return '<div class="slide'+(i===0?" on":"")+'">'+inner+'</div>';
+  }).join("");
+  var nav = p.media.length>1
+    ? '<span class="count" data-count>1/'+p.media.length+'</span>' +
+      '<button class="arrow prev" type="button" data-dir="-1" aria-label="Anterior">‹</button>' +
+      '<button class="arrow next" type="button" data-dir="1" aria-label="Próximo">›</button>' +
+      '<span class="dots">'+p.media.map(function(_,i){return '<i'+(i===0?' class="on"':"")+'></i>'}).join("")+'</span>'
+    : "";
+  var cap = p.cap ? '<p class="cap">'+esc(p.cap)+'</p>' + (p.cap.length>180 ? '<button class="more" type="button">Ver legenda completa</button>' : "") : "";
+  var url = "https://www.instagram.com/"+(p.type==="reel"?"reel":"p")+"/"+p.code+"/";
+  return '<article class="post" data-type="'+p.type+'">' +
+    '<div class="media" data-media><span class="badge">'+labels[p.type]+'</span>'+slides+nav+'</div>' +
+    '<div class="body"><time>'+p.date+'</time>'+cap+
+    '<button class="seq-btn" type="button" data-seq-post="'+idx+'">▶ Ver na sequência</button>'+
+    '<div class="orig"><a href="'+url+'" target="_blank" rel="noopener">Ver no Instagram ↗</a></div></div></article>';
+}).join("");
+
+/* vídeos rodando direto nos cards: autoplay mudo em loop ao entrar na tela,
+   pausa ao sair; o visitante ativa o som no botão ou nos controles */
+var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var saveData = !!(navigator.connection && navigator.connection.saveData);
+var canAutoplay = !reduceMotion && !saveData;
+function setSoundBtn(v){
+  var b = v.parentNode.querySelector(".sound-btn");
+  if(!b) return;
+  b.textContent = v.muted ? "🔇 Som" : "🔊 Som";
+  b.setAttribute("aria-label", v.muted ? "Ativar som do vídeo" : "Desativar som do vídeo");
+  b.classList.toggle("on", !v.muted);
+}
+function autoPause(v){
+  if(!v.paused){ v.dataset.autoPause = "1"; v.pause(); }
+  if(!v.muted) v.muted = true;
+  setSoundBtn(v);
+}
+function tryPlay(v){
+  if(!canAutoplay || v.dataset.userPaused) return;
+  var p = v.play();
+  if(p && p.catch) p.catch(function(){});
+}
+function videoVisible(v){
+  var card = v.closest(".post"), slide = v.closest(".slide");
+  if(document.hidden || !card || card.hidden || !slide || !slide.classList.contains("on")) return false;
+  var r = v.getBoundingClientRect();
+  if(r.width === 0 || r.height === 0) return false;
+  var vh = window.innerHeight || document.documentElement.clientHeight;
+  var vw = window.innerWidth || document.documentElement.clientWidth;
+  var visH = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+  var visW = Math.min(r.right, vw) - Math.max(r.left, 0);
+  return visH >= r.height * 0.4 && visW >= r.width * 0.4;
+}
+function syncVideos(){
+  document.querySelectorAll("video:not(#igVideo)").forEach(function(v){
+    if(videoVisible(v)) tryPlay(v); else autoPause(v);
+  });
+}
+document.querySelectorAll("video:not(#igVideo)").forEach(function(v){
+  v.muted = true;
+  setSoundBtn(v);
+  v.addEventListener("pause", function(){
+    if(v.dataset.autoPause) delete v.dataset.autoPause;
+    else v.dataset.userPaused = "1";
+  });
+  v.addEventListener("play", function(){ delete v.dataset.userPaused; });
+  v.addEventListener("volumechange", function(){
+    setSoundBtn(v);
+    if(!v.muted){
+      document.querySelectorAll("video:not(#igVideo)").forEach(function(o){
+        if(o !== v && !o.muted){ o.muted = true; setSoundBtn(o); }
+      });
+      var igv = document.getElementById("igVideo");
+      if(igv && !igv.muted) igv.muted = true;
+    }
+  });
+  var btn = v.parentNode.querySelector(".sound-btn");
+  if(btn) btn.addEventListener("click", function(){
+    v.muted = !v.muted;
+    setSoundBtn(v);
+    if(!v.muted){
+      delete v.dataset.userPaused;
+      var p = v.play();
+      if(p && p.catch) p.catch(function(){});
+    }
+  });
+});
+if(canAutoplay && "IntersectionObserver" in window){
+  var videoIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.intersectionRatio >= 0.4 && videoVisible(e.target)) tryPlay(e.target);
+      else if(e.intersectionRatio < 0.4) autoPause(e.target);
+    });
+  }, {threshold:[0, 0.4]});
+  document.querySelectorAll("video:not(#igVideo)").forEach(function(v){ videoIO.observe(v); });
+} else if(canAutoplay){
+  syncVideos();
+}
+document.addEventListener("visibilitychange", function(){
+  if(document.hidden) document.querySelectorAll("video:not(#igVideo)").forEach(autoPause);
+  else syncVideos();
+});
+
+/* carrosséis */
+document.querySelectorAll("[data-media]").forEach(function(box){
+  var slides = box.querySelectorAll(".slide");
+  if(slides.length<2) return;
+  var cur = 0, count = box.querySelector("[data-count]"), dots = box.querySelectorAll(".dots i");
+  box.querySelectorAll(".arrow").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      cur = (cur + parseInt(btn.dataset.dir,10) + slides.length) % slides.length;
+      slides.forEach(function(s,i){s.classList.toggle("on",i===cur)});
+      dots.forEach(function(d,i){d.classList.toggle("on",i===cur)});
+      if(count) count.textContent = (cur+1)+"/"+slides.length;
+      syncVideos();
+    });
+  });
+});
+/* legenda completa */
+document.querySelectorAll(".more").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var cap = btn.previousElementSibling, open = cap.classList.toggle("open");
+    btn.textContent = open ? "Mostrar menos" : "Ver legenda completa";
+  });
+});
+/* reels e fotos do Instagram em sequência: as 27 publicações uma após a
+   outra, na ordem do perfil (carrosséis entram foto a foto). Foto fica 3s;
+   reel toca mudo aqui no visualizador e avança em até 12s ou quando
+   termina. Pausa fora da tela ou ao interagir e retoma após alguns
+   segundos; com o som ligado, a sequência espera. Os filtros valem para
+   a sequência e para a grade completa, atrás de "Ver todas". */
+var IG_PHOTO_DELAY = 3000, IG_VIDEO_DELAY = 12000, IG_RESUME = 6000;
+var igViewer = document.getElementById("igViewer"),
+    igLayers = [document.getElementById("igImgA"), document.getElementById("igImgB")],
+    igVideo = document.getElementById("igVideo"),
+    igZoom = document.getElementById("igZoom"),
+    igSound = document.getElementById("igSound"),
+    igCounter = document.getElementById("igCounter"),
+    igCount = document.getElementById("igCount"),
+    igBadge = document.getElementById("igSeqBadge"),
+    igTypeBadge = document.getElementById("igTypeBadge"),
+    igPlayBtn = document.getElementById("igPlay"),
+    igFullBtn = document.getElementById("igFull"),
+    igProgress = document.getElementById("igProgress"),
+    igDate = document.getElementById("igDate"),
+    igTitle = document.getElementById("igTitle"),
+    igMeta = document.getElementById("igMeta"),
+    igCap = document.getElementById("igCap"),
+    igCapMore = document.getElementById("igCapMore"),
+    igLink = document.getElementById("igLink"),
+    igHint = document.getElementById("igHint"),
+    igCards = document.querySelectorAll(".post");
+var igFilter = "todos", igQueue = [], igPostsInQueue = 0;
+var igCur = 0, igFront = 0, igToken = 0;
+var igPlaying = canAutoplay, igVisible = false, igResumeAt = 0, igTimer = null, igAnim = null;
+var igExpectPause = false;
+var igFullscreen = false, igExpanded = false, igFsAttempt = 0;
+function igFsActive(){
+  return igFullscreen || igExpanded || !!document.fullscreenElement ||
+    !!document.webkitFullscreenElement || !!igVideo.webkitDisplayingFullscreen;
+}
+function igBuildQueue(){
+  igQueue = [];
+  igPostsInQueue = 0;
+  posts.forEach(function(p, pi){
+    if(igFilter !== "todos" && p.type !== igFilter) return;
+    igPostsInQueue++;
+    p.media.forEach(function(m, mi){
+      igQueue.push({post:p, postIdx:pi, postPos:igPostsInQueue, media:m, mediaIdx:mi});
+    });
+  });
+}
+function igItem(){ return igQueue[igCur]; }
+function igIsVideo(){ var it = igItem(); return !!(it && it.media.t === "vid"); }
+function igDelay(){ return igIsVideo() ? IG_VIDEO_DELAY : IG_PHOTO_DELAY; }
+function igSoundOn(){ return igIsVideo() && !igVideo.muted; }
+function igUpdateUI(){
+  var it = igItem(); if(!it) return;
+  igCounter.textContent = (igCur+1)+" de "+igQueue.length;
+  var state = igFsActive() ? "Reel em tela cheia · sequência aguardando"
+    : !igPlaying ? "Sequência pausada"
+    : igSoundOn() ? "Reel com som · sequência aguardando"
+    : igResumeAt > Date.now() ? "Sequência pausada · retoma já"
+    : "Tocando em sequência, uma após a outra";
+  igCount.textContent = state+" · item "+(igCur+1)+" de "+igQueue.length+
+    " · publicação "+it.postPos+" de "+igPostsInQueue;
+  igPlayBtn.textContent = igPlaying ? "⏸ Pausar" : "▶ Tocar sequência";
+  igPlayBtn.setAttribute("aria-pressed", igPlaying ? "true" : "false");
+  igPlayBtn.setAttribute("aria-label", igPlaying ? "Pausar sequência do Instagram" : "Tocar sequência do Instagram");
+  igBadge.textContent = igFsActive() ? "⛶ Tela cheia"
+    : !igPlaying ? "⏸ Pausado"
+    : igSoundOn() ? "🔊 Com som"
+    : igResumeAt > Date.now() ? "⏸ Pausado · retoma já" : "▶ Em sequência";
+}
+function igPauseVideo(){
+  if(!igVideo.paused){ igExpectPause = true; igVideo.pause(); }
+}
+function igSyncVideo(){
+  if(!igIsVideo()){ igPauseVideo(); return; }
+  if(igFsActive()){
+    /* em tela cheia o reel continua tocando; nada pausa por visibilidade */
+    if(igPlaying && igVideo.paused){
+      var pf = igVideo.play();
+      if(pf && pf.catch) pf.catch(function(){});
+    }
+    return;
+  }
+  if(igPlaying && igVisible && !document.hidden){
+    var p = igVideo.play();
+    if(p && p.catch) p.catch(function(){});
+  } else if(!igVisible || document.hidden){
+    igPauseVideo();
+  }
+}
+function igSchedule(){
+  if(igTimer) clearTimeout(igTimer);
+  igTimer = null;
+  if(igAnim){ igAnim.cancel(); igAnim = null; }
+  igProgress.style.width = "0%";
+  igUpdateUI();
+  igSyncVideo();
+  if(igFsActive()) return; /* tela cheia: a sequência espera, sem avançar */
+  if(!igPlaying || !igVisible || document.hidden) return;
+  if(igSoundOn()) return;
+  var wait = igResumeAt - Date.now();
+  if(wait > 0){ igTimer = setTimeout(igSchedule, wait); return; }
+  if(document.getElementById("lightbox").classList.contains("open")){
+    igTimer = setTimeout(igSchedule, 800); return;
+  }
+  if(igProgress.animate && !reduceMotion){
+    igAnim = igProgress.animate([{width:"0%"},{width:"100%"}], {duration:igDelay(), easing:"linear", fill:"forwards"});
+  }
+  igTimer = setTimeout(function(){ igShow(igCur+1); }, igDelay());
+}
+function igPreloadNext(){
+  var nxt = igQueue[(igCur+1) % igQueue.length];
+  if(!nxt) return;
+  var im = new Image();
+  im.src = nxt.media.t === "vid" ? nxt.media.poster : nxt.media.src;
+}
+function igShow(i){
+  if(!igQueue.length) return;
+  igCur = (i + igQueue.length) % igQueue.length;
+  var it = igItem(), p = it.post, m = it.media, my = ++igToken;
+  var firstLine = p.cap ? p.cap.split("\n")[0] : "";
+  igTypeBadge.textContent = labels[p.type];
+  igDate.textContent = p.date;
+  igTitle.textContent = m.t === "vid"
+    ? (p.type === "reel" ? "Reel do Instagram" : "Vídeo do carrossel")
+    : (p.type === "carrossel" ? "Carrossel do Instagram" : "Foto do Instagram");
+  igMeta.textContent = "Publicação "+it.postPos+" de "+igPostsInQueue+
+    (p.media.length > 1 ? " · "+(m.t === "vid" ? "vídeo " : "foto ")+(it.mediaIdx+1)+" de "+p.media.length+" do carrossel" : "");
+  igCap.textContent = p.cap || "Sem legenda no post original.";
+  igCap.classList.remove("open");
+  igCapMore.hidden = !(p.cap && p.cap.length > 220);
+  igCapMore.textContent = "Ver legenda completa";
+  igLink.href = "https://www.instagram.com/"+(p.type === "reel" ? "reel" : "p")+"/"+p.code+"/";
+  igHint.textContent = m.t === "vid" ? "Toque em Som para ouvir · Tela cheia para ampliar o reel" : "Toque na foto para ampliar";
+  igCards.forEach(function(card, ci){ card.classList.toggle("on", ci === it.postIdx); });
+  if(m.t === "vid"){
+    igZoom.hidden = true;
+    igSound.hidden = false;
+    igFullBtn.hidden = false;
+    igLayers.forEach(function(el){ el.classList.remove("on"); });
+    igVideo.classList.add("on");
+    igVideo.muted = true;
+    igSound.textContent = "🔇 Som";
+    igSound.setAttribute("aria-label", "Ativar som do reel");
+    igSound.classList.remove("on");
+    igVideo.poster = m.poster;
+    igVideo.setAttribute("aria-label", "Reel do Instagram da Panificadora Santos, "+p.date);
+    if(igVideo.getAttribute("src") !== m.src){
+      igPauseVideo();
+      igVideo.src = m.src;
+      igVideo.load();
+    } else {
+      try{ igVideo.currentTime = 0; }catch(e){}
+    }
+  } else {
+    igZoom.hidden = false;
+    igSound.hidden = true;
+    igFullBtn.hidden = !igFsActive(); /* em tela cheia o botão de sair continua visível */
+    igPauseVideo();
+    igVideo.classList.remove("on");
+    var cap = p.date+(firstLine ? " — "+firstLine : "");
+    igZoom.dataset.zoom = m.src;
+    igZoom.dataset.cap = cap;
+    igZoom.setAttribute("aria-label", "Ampliar foto de "+p.date);
+    var back = igLayers[1-igFront], pre = new Image();
+    pre.onload = function(){
+      if(my !== igToken) return;
+      back.src = m.src;
+      back.alt = "Publicação do Instagram @panisantos_ de "+p.date+(firstLine ? ": "+firstLine : "");
+      back.removeAttribute("aria-hidden");
+      igLayers.forEach(function(el){ el.classList.toggle("on", el === back); });
+      igFront = 1-igFront;
+    };
+    pre.src = m.src;
+  }
+  igPreloadNext();
+  igSchedule();
+}
+function igInteract(){
+  if(igPlaying && !igSoundOn()) igResumeAt = Date.now() + IG_RESUME;
+  igSchedule();
+}
+document.getElementById("igPrev").addEventListener("click", function(){ igShow(igCur-1); igInteract(); });
+document.getElementById("igNext").addEventListener("click", function(){ igShow(igCur+1); igInteract(); });
+igPlayBtn.addEventListener("click", function(){
+  igPlaying = !igPlaying;
+  igResumeAt = 0;
+  if(!igPlaying) igPauseVideo();
+  igSchedule();
+});
+igSound.addEventListener("click", function(){
+  igVideo.muted = !igVideo.muted;
+  if(!igVideo.muted){
+    document.querySelectorAll("video:not(#igVideo)").forEach(function(o){
+      if(!o.muted){ o.muted = true; setSoundBtn(o); }
+    });
+    var p = igVideo.play();
+    if(p && p.catch) p.catch(function(){});
+  } else if(igPlaying){
+    igResumeAt = Date.now() + 2500;
+  }
+  igSchedule();
+});
+/* tela cheia do reel: botão próprio na faixa de comandos, porque o
+   comando nativo do vídeo pode ser bloqueado pelo app/navegador que
+   exibe a página. Tenta a tela cheia do visualizador (mantém Som,
+   Pausar e setas), depois a do vídeo, depois a do iPhone
+   (webkitEnterFullscreen); se o navegador bloquear todas, expande o
+   visualizador para a tela inteira dentro da própria página. Em tela
+   cheia a sequência não avança nem pausa o reel; ao sair, retoma de
+   onde estava. */
+function igSetFullLabel(){
+  var on = igFsActive();
+  igFullBtn.textContent = on ? "⛶ Sair da tela cheia" : "⛶ Tela cheia";
+  igFullBtn.setAttribute("aria-label", on ? "Sair da tela cheia" : "Ver reel em tela cheia");
+}
+function igAfterExitFullscreen(){
+  igFsAttempt++; /* cancela qualquer verificação pendente de entrada */
+  igFullscreen = false;
+  igExpanded = false;
+  igViewer.classList.remove("ig-expanded");
+  document.documentElement.style.overflow = "";
+  igFullBtn.hidden = !igIsVideo();
+  igSetFullLabel();
+  if(igPlaying && !igSoundOn()) igResumeAt = Date.now() + 2500;
+  igSchedule();
+}
+function igEnterExpanded(){
+  if(igExpanded) return;
+  igExpanded = true;
+  igViewer.classList.add("ig-expanded");
+  document.documentElement.style.overflow = "hidden";
+  igSetFullLabel();
+  igSchedule();
+}
+function igOnFullscreenChange(){
+  var on = !!(document.fullscreenElement || document.webkitFullscreenElement ||
+    igVideo.webkitDisplayingFullscreen);
+  if(on){ igFullscreen = true; igSetFullLabel(); igSchedule(); }
+  else if(igFullscreen){ igAfterExitFullscreen(); }
+}
+document.addEventListener("fullscreenchange", igOnFullscreenChange);
+document.addEventListener("webkitfullscreenchange", igOnFullscreenChange);
+igVideo.addEventListener("webkitbeginfullscreen", function(){
+  igFullscreen = true; igSetFullLabel(); igSchedule();
+});
+igVideo.addEventListener("webkitendfullscreen", function(){
+  if(igFullscreen) igAfterExitFullscreen();
+});
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape" && igExpanded) igAfterExitFullscreen();
+});
+function igEnterFullscreen(){
+  var attempt = ++igFsAttempt;
+  if(igPlaying && igVideo.paused){
+    var p0 = igVideo.play();
+    if(p0 && p0.catch) p0.catch(function(){});
+  }
+  function fallback(){
+    if(attempt === igFsAttempt && !igFsActive()) igEnterExpanded();
+  }
+  function verify(){ setTimeout(fallback, 450); }
+  function tryVideo(){
+    try{
+      if(igVideo.requestFullscreen){
+        var p2 = igVideo.requestFullscreen();
+        if(p2 && p2.catch) p2.catch(fallback);
+        if(p2 && p2.then) p2.then(verify, function(){}); else verify();
+      } else if(igVideo.webkitEnterFullscreen){
+        igVideo.webkitEnterFullscreen();
+        verify();
+      } else fallback();
+    }catch(e){ fallback(); }
+  }
+  try{
+    var p = null;
+    if(igViewer.requestFullscreen) p = igViewer.requestFullscreen();
+    else if(igViewer.webkitRequestFullscreen) igViewer.webkitRequestFullscreen();
+    else { tryVideo(); return; }
+    if(p && p.catch) p.catch(tryVideo);
+    if(p && p.then) p.then(verify, function(){}); else verify();
+  }catch(e){ tryVideo(); }
+}
+igFullBtn.addEventListener("click", function(e){
+  e.preventDefault();
+  e.stopPropagation();
+  if(igExpanded){ igAfterExitFullscreen(); return; }
+  if(document.fullscreenElement || document.webkitFullscreenElement){
+    igFsAttempt++;
+    if(document.exitFullscreen){
+      var p = document.exitFullscreen();
+      if(p && p.catch) p.catch(function(){});
+    } else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
+    return;
+  }
+  if(igVideo.webkitDisplayingFullscreen && igVideo.webkitExitFullscreen){
+    igVideo.webkitExitFullscreen();
+    return;
+  }
+  igEnterFullscreen();
+});
+igVideo.addEventListener("volumechange", function(){
+  igSound.textContent = igVideo.muted ? "🔇 Som" : "🔊 Som";
+  igSound.setAttribute("aria-label", igVideo.muted ? "Ativar som do reel" : "Desativar som do reel");
+  igSound.classList.toggle("on", !igVideo.muted);
+  var it = igItem();
+  if(it && it.media.t === "vid" && igVideo.getAttribute("src") === it.media.src){
+    if(!igVideo.muted){
+      document.querySelectorAll("video:not(#igVideo)").forEach(function(o){
+        if(!o.muted){ o.muted = true; setSoundBtn(o); }
+      });
+      igSchedule();
+    } else if(igPlaying && igResumeAt < Date.now()){
+      igResumeAt = Date.now() + 2500;
+      igSchedule();
+    } else {
+      igUpdateUI();
+    }
+  } else {
+    igUpdateUI();
+  }
+});
+igVideo.addEventListener("pause", function(){
+  if(igExpectPause){ igExpectPause = false; return; }
+  if(igPlaying && igVisible && !document.hidden && !igVideo.ended){
+    igPlaying = false;
+    igResumeAt = 0;
+    igSchedule();
+  }
+});
+igVideo.addEventListener("ended", function(){
+  if(igFsActive()){
+    /* em tela cheia o reel recomeça em vez de a sequência avançar */
+    try{ igVideo.currentTime = 0; }catch(e){}
+    var p = igVideo.play();
+    if(p && p.catch) p.catch(function(){});
+    return;
+  }
+  if(igPlaying && igVisible && !document.hidden) igShow(igCur+1);
+});
+igVideo.addEventListener("seeking", function(){ igInteract(); });
+igCapMore.addEventListener("click", function(){
+  var open = igCap.classList.toggle("open");
+  igCapMore.textContent = open ? "Mostrar menos" : "Ver legenda completa";
+  igInteract();
+});
+var igSuppressClickUntil = 0;
+igZoom.addEventListener("click", function(e){
+  if(Date.now() < igSuppressClickUntil){ e.stopImmediatePropagation(); e.preventDefault(); return; }
+  igInteract();
+});
+igViewer.addEventListener("keydown", function(e){
+  if(e.key === "ArrowLeft"){ e.preventDefault(); igShow(igCur-1); igInteract(); }
+  else if(e.key === "ArrowRight"){ e.preventDefault(); igShow(igCur+1); igInteract(); }
+  else if(e.key === " " && e.target === igViewer){ e.preventDefault(); igPlayBtn.click(); }
+});
+var igTouchX = null, igTouchY = null, igTouchOnControls = false;
+igViewer.addEventListener("pointerdown", function(e){
+  igTouchX = e.clientX; igTouchY = e.clientY;
+  var rect = igViewer.getBoundingClientRect();
+  /* gestos sobre botões ou sobre os controles nativos do vídeo (faixa
+     inferior do reel, onde ficam play, volume e tela cheia) não são
+     deslize de navegação e não podem trocar o item da sequência */
+  igTouchOnControls = !!(e.target.closest && e.target.closest("button")) ||
+    (igIsVideo() && e.clientY > rect.bottom - 68 - 64);
+});
+igViewer.addEventListener("pointerup", function(e){
+  if(igTouchX === null) return;
+  var dx = e.clientX - igTouchX, dy = e.clientY - igTouchY;
+  var onControls = igTouchOnControls;
+  igTouchX = null; igTouchY = null; igTouchOnControls = false;
+  if(onControls) return;
+  var rect = igViewer.getBoundingClientRect();
+  if(e.clientY > rect.bottom - 64) return;
+  if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)){
+    igSuppressClickUntil = Date.now() + 400;
+    igShow(igCur + (dx < 0 ? 1 : -1));
+    igInteract();
+  }
+});
+document.querySelectorAll("[data-seq-post]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var pi = parseInt(btn.dataset.seqPost, 10);
+    for(var i = 0; i < igQueue.length; i++){
+      if(igQueue[i].postIdx === pi){ igShow(i); break; }
+    }
+    igInteract();
+    igViewer.scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"center"});
+  });
+});
+var igToggle = document.getElementById("igToggle"), igGridWrap = document.getElementById("igGridWrap");
+var igToggleLabels = {
+  todos:"Ver todas as 27 publicações", foto:"Ver todas as 16 fotos",
+  reel:"Ver todos os 5 reels", carrossel:"Ver todos os 6 carrosséis"
+};
+function igUpdateToggle(){
+  igToggle.textContent = igGridWrap.hidden ? igToggleLabels[igFilter] : "Esconder publicações";
+  igToggle.setAttribute("aria-expanded", igGridWrap.hidden ? "false" : "true");
+}
+igToggle.addEventListener("click", function(){
+  igGridWrap.hidden = !igGridWrap.hidden;
+  igUpdateToggle();
+  syncVideos();
+});
+function igSetFilter(f){
+  igFilter = f;
+  igBuildQueue();
+  igResumeAt = 0;
+  igUpdateToggle();
+  igShow(0);
+}
+if("IntersectionObserver" in window){
+  new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(igFsActive()){ igVisible = true; return; }
+      igVisible = e.intersectionRatio >= 0.35;
+      igSchedule();
+    });
+  }, {threshold:[0, 0.35]}).observe(igViewer);
+} else {
+  igVisible = true;
+}
+document.addEventListener("visibilitychange", igSchedule);
+igBuildQueue();
+igShow(0);
+/* filtros */
+document.querySelectorAll(".filters button").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    document.querySelectorAll(".filters button").forEach(function(b){b.setAttribute("aria-pressed", b===btn ? "true":"false")});
+    var f = btn.dataset.filter;
+    document.querySelectorAll(".post").forEach(function(card){
+      var show = f==="todos" || card.dataset.type===f;
+      card.hidden = !show;
+    });
+    igSetFilter(f);
+    syncVideos();
+  });
+});
+/* fotos do Google em sequência: as 130 da galeria do perfil, uma após a
+   outra na ordem da galeria (a 016 não baixou; a 120 é a capa do único
+   vídeo de cliente do perfil). Avança sozinha a cada 3s enquanto o
+   visualizador está na tela; pausa fora da tela ou ao interagir e retoma
+   após alguns segundos. Todas continuam acessíveis na grade abaixo. */
+var googleNums = [];
+for(var gn=1; gn<=131; gn++){ if(gn!==16) googleNums.push(gn); }
+function gPad(n){ return ("00"+n).slice(-3); }
+function gFull(i){ return "assets/google/google-maps-"+gPad(googleNums[i])+".jpg"; }
+function gCap(i){ return "Foto "+(i+1)+" de 130 do perfil da Panificadora Santos no Google"; }
+document.getElementById("googleGrid").innerHTML = googleNums.map(function(n,i){
+  var name = "google-maps-"+gPad(n)+".jpg";
+  return '<button class="gphoto'+(i===0?" on":"")+'" type="button" data-index="'+i+'" aria-label="Ver na sequência: '+gCap(i)+'">' +
+    '<img src="assets/google-thumbs/'+name+'" alt="'+gCap(i)+'" loading="lazy" decoding="async"></button>';
+}).join("");
+
+var gViewer = document.getElementById("gViewer"),
+    gLayers = [document.getElementById("gImgA"), document.getElementById("gImgB")],
+    gZoom = document.getElementById("gZoom"),
+    gCounter = document.getElementById("gCounter"),
+    gCount = document.getElementById("gCount"),
+    gBadge = document.getElementById("gSeqBadge"),
+    gPlayBtn = document.getElementById("gPlay"),
+    gProgress = document.getElementById("gProgress"),
+    gThumbs = document.querySelectorAll(".gphoto");
+var G_DELAY = 3000, G_RESUME = 6000;
+var gCur = 0, gFront = 0, gToken = 0;
+var gPlaying = canAutoplay, gVisible = false, gResumeAt = 0, gTimer = null, gAnim = null;
+
+function gUpdateUI(){
+  gCounter.textContent = "Foto "+(gCur+1)+" de 130";
+  gCount.textContent = (gPlaying ? "Tocando em sequência, uma após a outra" : "Sequência pausada")+" · foto "+(gCur+1)+" de 130 · toque na foto para ampliar";
+  gPlayBtn.textContent = gPlaying ? "⏸ Pausar" : "▶ Tocar sequência";
+  gPlayBtn.setAttribute("aria-pressed", gPlaying ? "true" : "false");
+  gPlayBtn.setAttribute("aria-label", gPlaying ? "Pausar sequência de fotos do Google" : "Tocar sequência de fotos do Google");
+  gBadge.textContent = !gPlaying ? "⏸ Pausado" : (gResumeAt > Date.now() ? "⏸ Pausado · retoma já" : "▶ Em sequência");
+}
+function gPreloadNext(){
+  var im = new Image();
+  im.src = gFull((gCur+1) % googleNums.length);
+}
+function gSchedule(){
+  if(gTimer) clearTimeout(gTimer);
+  gTimer = null;
+  if(gAnim){ gAnim.cancel(); gAnim = null; }
+  gProgress.style.width = "0%";
+  gUpdateUI();
+  if(!gPlaying || !gVisible || document.hidden) return;
+  var wait = gResumeAt - Date.now();
+  if(wait > 0){ gTimer = setTimeout(gSchedule, wait); return; }
+  if(document.getElementById("lightbox").classList.contains("open")){
+    gTimer = setTimeout(gSchedule, 800); return;
+  }
+  if(gProgress.animate && !reduceMotion){
+    gAnim = gProgress.animate([{width:"0%"},{width:"100%"}], {duration:G_DELAY, easing:"linear", fill:"forwards"});
+  }
+  gTimer = setTimeout(function(){ gShow(gCur+1); }, G_DELAY);
+}
+function gShow(i){
+  gCur = (i + googleNums.length) % googleNums.length;
+  var cap = gCap(gCur), src = gFull(gCur), my = ++gToken;
+  gZoom.dataset.zoom = src;
+  gZoom.dataset.cap = cap;
+  gZoom.setAttribute("aria-label", "Ampliar: "+cap);
+  gThumbs.forEach(function(el,j){ el.classList.toggle("on", j===gCur); });
+  var back = gLayers[1-gFront], pre = new Image();
+  pre.onload = function(){
+    if(my !== gToken) return;
+    back.src = src;
+    back.alt = cap;
+    back.removeAttribute("aria-hidden");
+    gLayers.forEach(function(el,j){ el.classList.toggle("on", el===back); });
+    gFront = 1-gFront;
+    gPreloadNext();
+  };
+  pre.onerror = function(){ if(my === gToken) gPreloadNext(); };
+  pre.src = src;
+  gSchedule();
+}
+function gInteract(){
+  if(gPlaying) gResumeAt = Date.now() + G_RESUME;
+  gSchedule();
+}
+document.getElementById("gPrev").addEventListener("click", function(){ gShow(gCur-1); gInteract(); });
+document.getElementById("gNext").addEventListener("click", function(){ gShow(gCur+1); gInteract(); });
+gPlayBtn.addEventListener("click", function(){
+  gPlaying = !gPlaying;
+  gResumeAt = 0;
+  gSchedule();
+});
+var gSuppressClickUntil = 0;
+gZoom.addEventListener("click", function(e){
+  if(Date.now() < gSuppressClickUntil){ e.stopImmediatePropagation(); e.preventDefault(); return; }
+  gInteract();
+});
+gViewer.addEventListener("keydown", function(e){
+  if(e.key === "ArrowLeft"){ e.preventDefault(); gShow(gCur-1); gInteract(); }
+  else if(e.key === "ArrowRight"){ e.preventDefault(); gShow(gCur+1); gInteract(); }
+  else if(e.key === " " && e.target === gViewer){ e.preventDefault(); gPlayBtn.click(); }
+});
+var gTouchX = null;
+gViewer.addEventListener("pointerdown", function(e){ gTouchX = e.clientX; });
+gViewer.addEventListener("pointerup", function(e){
+  if(gTouchX === null) return;
+  var dx = e.clientX - gTouchX;
+  gTouchX = null;
+  if(Math.abs(dx) > 45){
+    gSuppressClickUntil = Date.now() + 400;
+    gShow(gCur + (dx < 0 ? 1 : -1));
+    gInteract();
+  }
+});
+gThumbs.forEach(function(el){
+  el.addEventListener("click", function(){
+    gShow(parseInt(el.dataset.index, 10));
+    gInteract();
+    gViewer.scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"center"});
+  });
+});
+var gToggle = document.getElementById("gToggle"), gGridWrap = document.getElementById("googleGridWrap");
+gToggle.addEventListener("click", function(){
+  var open = gGridWrap.hidden;
+  gGridWrap.hidden = !open;
+  gToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  gToggle.textContent = open ? "Esconder as fotos" : "Ver todas as 130 fotos";
+});
+if("IntersectionObserver" in window){
+  new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      gVisible = e.intersectionRatio >= 0.35;
+      gSchedule();
+    });
+  }, {threshold:[0, 0.35]}).observe(gViewer);
+} else {
+  gVisible = true;
+  gSchedule();
+}
+document.addEventListener("visibilitychange", gSchedule);
+gUpdateUI();
+gPreloadNext();
+/* lightbox */
+var lb=document.getElementById("lightbox"), lbImg=document.getElementById("lbImg"), lbCap=document.getElementById("lbCap");
+document.querySelectorAll("[data-zoom]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    lbImg.src=btn.dataset.zoom; lbImg.alt=btn.dataset.cap; lbCap.textContent=btn.dataset.cap;
+    lb.classList.add("open");
+  });
+});
+function closeLb(){lb.classList.remove("open");lbImg.src="assets/logo-destaque.png";}
+document.getElementById("lbClose").addEventListener("click",closeLb);
+lb.addEventListener("click",function(e){if(e.target===lb)closeLb();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLb();});
+</script>
+<script>
+if (new Date().getDay() === 3) {
+  var tp = document.getElementById("torresmoPill");
+  if (tp) tp.textContent = "É hoje! Quarta do torresmo";
+}
+</script>
+</body>
+</html>
